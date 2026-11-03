@@ -218,3 +218,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node / Next.js
+node_modules/
+.next/
+
+# Data, audio and models (never commit)
+data/raw/
+data/processed/
+download/
+*.wav
+*.mp3
+*.flac
+*.pt
+*.pth
+*.ckpt
+.env
