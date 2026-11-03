@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "dropped_for_sentence_overlap": {
+    "val": 0,
+    "train": 0
+  },
+  "splits": {
+    "train": {
+      "clips": 54530,
+      "speakers": 342,
+      "hours": 62.0
+    },
+    "val": {
+      "clips": 6926,
+      "speakers": 40,
+      "hours": 8.38
+    },
+    "test": {
+      "clips": 6465,
+      "speakers": 38,
+      "hours": 7.19
+    }
+  },
+  "tts_candidate_speakers": 42
+}

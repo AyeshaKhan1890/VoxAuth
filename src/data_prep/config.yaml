@@ -1,0 +1,36 @@
+# VoxAuth - dataset preparation config (Stage 1: Urdu, Common Voice only)
+#
+# All data paths are relative to `data_root`. Manifests and stats are written
+# relative to the repo root so they can be committed to Git.
+#
+# IMPORTANT: if your repo lives inside OneDrive, set data_root to a folder
+# OUTSIDE OneDrive (e.g. "C:/voxauth_data"). Preprocessed audio is several GB
+# and OneDrive will try to sync every file.
+
+data_root: "C:/voxauth_data"                    # folder holding raw/ and processed/
+
+sources:                             # add "csalt_urdu", "org_urdu" later
+  common_voice_ur:
+    raw_dir: "raw/common_voice_ur"   # contains validated.tsv, clips/, ...
+    processed_dir: "processed/cv_ur"
+
+manifest_dir: "data/manifests"       # committed to Git (small CSV files)
+stats_dir: "results/data_prep"       # committed to Git (small JSON files)
+
+audio:
+  sample_rate: 16000                 # all models expect 16 kHz mono
+  format: "wav"                      # "wav" (~11 GB for full set) or "flac" (about half)
+  min_duration_s: 1.0
+  max_duration_s: 15.0
+  workers: 4                         # ffmpeg processes in parallel
+
+text:
+  min_chars: 3
+
+splits:
+  seed: 42
+  train: 0.80
+  val: 0.10
+  test: 0.10
+  enforce_sentence_disjoint: false    # same sentence never appears in two splits
+  tts_min_minutes: 30                # speakers with >= this much train audio are TTS candidates

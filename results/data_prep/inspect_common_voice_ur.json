@@ -1,0 +1,99 @@
+{
+  "validated_clips": 67940,
+  "speakers": 420,
+  "hours": 77.58,
+  "clips_missing_on_disk": 0,
+  "clips_missing_duration": 0,
+  "empty_sentences": 0,
+  "unique_sentences": 17455,
+  "duration_percentiles_s": {
+    "0.01": 1.8,
+    "0.05": 2.16,
+    "0.25": 2.99,
+    "0.5": 3.82,
+    "0.75": 4.93,
+    "0.95": 7.13,
+    "0.99": 8.93
+  },
+  "clips_per_speaker": {
+    "median": 35.5,
+    "mean": 161.8,
+    "max": 1957,
+    "speakers_with_>=100_clips": 130,
+    "speakers_with_>=500_clips": 44
+  },
+  "speakers_with_>=30_min": 52,
+  "speakers_with_>=60_min": 14,
+  "top10_speakers_by_minutes": [
+    {
+      "speaker_rank": 1,
+      "clips": 1957,
+      "minutes": 138.1
+    },
+    {
+      "speaker_rank": 2,
+      "clips": 1508,
+      "minutes": 118.4
+    },
+    {
+      "speaker_rank": 3,
+      "clips": 1952,
+      "minutes": 108.3
+    },
+    {
+      "speaker_rank": 4,
+      "clips": 1925,
+      "minutes": 100.9
+    },
+    {
+      "speaker_rank": 5,
+      "clips": 1403,
+      "minutes": 100.4
+    },
+    {
+      "speaker_rank": 6,
+      "clips": 1131,
+      "minutes": 93.9
+    },
+    {
+      "speaker_rank": 7,
+      "clips": 1333,
+      "minutes": 78.1
+    },
+    {
+      "speaker_rank": 8,
+      "clips": 1110,
+      "minutes": 76.5
+    },
+    {
+      "speaker_rank": 9,
+      "clips": 951,
+      "minutes": 68.0
+    },
+    {
+      "speaker_rank": 10,
+      "clips": 920,
+      "minutes": 67.3
+    }
+  ],
+  "gender_clips": {
+    "male_masculine": 42178,
+    "female_feminine": 18462,
+    "unknown": 7300
+  },
+  "age_clips": {
+    "twenties": 60632,
+    "unknown": 5720,
+    "fourties": 1013,
+    "thirties": 318,
+    "teens": 251,
+    "fifties": 4,
+    "sixties": 2
+  },
+  "clips_with_down_votes>=up_votes": 0,
+  "official_split_speaker_overlap": {
+    "train&dev": 0,
+    "train&test": 0,
+    "dev&test": 0
+  }
+}
