@@ -1,0 +1,52 @@
+{
+  "updated": "2026-11-18",
+  "status": "user_selected_and_bulk_accepted; independent_quality_evaluation_not_completed",
+  "speakers": {
+    "01": "spk_0272",
+    "02": "spk_0297",
+    "03": "spk_0414"
+  },
+  "vits": {
+    "base_model": "facebook/mms-tts-urd-script_arabic",
+    "revision": "4c4f53d52e4f0b40cb8e7f36dcef66a2a73619c5",
+    "upstream_license": "CC-BY-NC-4.0",
+    "speaker_adaptation": "separate selected training-speaker checkpoints",
+    "resemblance": "not_independently_verified"
+  },
+  "tacotron": {
+    "architecture": "Tacotron2-DDC + paired HiFi-GAN",
+    "input": "native_Urdu_characters_no_phonemizer",
+    "selected_total_updates": 15000,
+    "training": "synthetic_assisted_language_training_from_project_train_transcripts",
+    "teacher": "original_pretrained_Urdu_MMS_VITS",
+    "actual_synthetic_voices": 1,
+    "group_IDs_are_speaker_identities": false,
+    "real_recording_finetuning": "attempted_but_rejected_after_quality_regression",
+    "later_17000_candidate": "rejected_by_user_after_pronunciation_regression"
+  },
+  "handoff": {
+    "format": "16kHz_mono_PCM16_FLAC",
+    "generated_target_per_group_per_generator": 500,
+    "generated_target_vits": 1500,
+    "generated_target_tacotron": 1500,
+    "generated_target_mixed": 3000,
+    "bonafide_audio": "included_in_addition_to_generated_counts",
+    "counts_verification": "exact_count_guards_in_packager; independently inspect final Drive manifest",
+    "acceptance": "explicit_user_bulk_acceptance; no_independent_semantic_quality_verification"
+  },
+  "evaluation": {
+    "formal_generator_metrics": "not_run",
+    "detector_metrics": "teammate_work_not_reported_here",
+    "held_out_policy": "handoff_is_training_pool_not_independent_test",
+    "pretrained_project_overlap": "not_established"
+  },
+  "rejected_experiments": [
+    "scratch VITS baseline",
+    "small character Tacotron pilot",
+    "phoneme English-to-Urdu adaptation",
+    "targeted word continuation",
+    "real-audio decoder adaptation",
+    "17000-update continuation"
+  ],
+  "large_artifacts": "Google_Drive_only; not_committed_to_GitHub"
+}

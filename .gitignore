@@ -234,3 +234,16 @@ download/
 *.pth
 *.ckpt
 .env
+
+# Local generation inputs, resampling caches, and experiment checkpoints
+artifacts/generation/
+runs/generation/
+
+# Generated archives, private runtime exports and local metadata transfers
+*.zip
+*.tar
+*.tar.gz
+*.safetensors
+*.partial
+artifacts/
+exports/

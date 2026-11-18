@@ -1,0 +1,370 @@
+{
+  "manifest_sha256": {
+    "generation_train.csv": "e60c98945adacd36f3a545f1a109b574efdb3328dc6ab057463b71f7973d13e5",
+    "generation_val.csv": "459cc6dff6d1547e431e2c6d3cb0972604caec661803bc9599ffce0346e51df5",
+    "generation_test.csv": "8764099a735eb161df085e5981d2d58fa2dd7ee5c071a7fe0288afd876295138",
+    "speaker_stats_train.csv": "f145680acfa182eee5601927e8f2fe403451066e6e4645e5a022da4bd93e2adc"
+  },
+  "splits": {
+    "train": {
+      "clips": 54530,
+      "speakers": 342,
+      "hours": 62.0
+    },
+    "val": {
+      "clips": 6926,
+      "speakers": 40,
+      "hours": 8.38
+    },
+    "test": {
+      "clips": 6465,
+      "speakers": 38,
+      "hours": 7.19
+    }
+  },
+  "speaker_and_audio_disjoint": true,
+  "shared_unique_transcripts_nfc_whitespace": {
+    "train/val": 5375,
+    "train/test": 5093,
+    "val/test": 1871
+  },
+  "tts_candidate_speakers": 42,
+  "ranked_candidates": [
+    {
+      "speaker_id": "spk_0272",
+      "n_clips": "1957",
+      "minutes": "138.1",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0297",
+      "n_clips": "1507",
+      "minutes": "118.4",
+      "gender": "female_feminine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0414",
+      "n_clips": "1952",
+      "minutes": "108.3",
+      "gender": "female_feminine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0306",
+      "n_clips": "1924",
+      "minutes": "100.8",
+      "gender": "female_feminine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0262",
+      "n_clips": "1403",
+      "minutes": "100.4",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0008",
+      "n_clips": "951",
+      "minutes": "68.0",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0390",
+      "n_clips": "920",
+      "minutes": "67.3",
+      "gender": "female_feminine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0164",
+      "n_clips": "1036",
+      "minutes": "66.8",
+      "gender": "unknown",
+      "age": "unknown",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0161",
+      "n_clips": "1007",
+      "minutes": "65.1",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0278",
+      "n_clips": "1028",
+      "minutes": "63.2",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0336",
+      "n_clips": "899",
+      "minutes": "58.8",
+      "gender": "female_feminine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0282",
+      "n_clips": "773",
+      "minutes": "58.1",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0002",
+      "n_clips": "749",
+      "minutes": "57.9",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0267",
+      "n_clips": "1177",
+      "minutes": "56.3",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0200",
+      "n_clips": "930",
+      "minutes": "55.7",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0350",
+      "n_clips": "966",
+      "minutes": "54.7",
+      "gender": "female_feminine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0334",
+      "n_clips": "741",
+      "minutes": "54.5",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0146",
+      "n_clips": "776",
+      "minutes": "53.2",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0250",
+      "n_clips": "688",
+      "minutes": "53.0",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0137",
+      "n_clips": "707",
+      "minutes": "52.9",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0086",
+      "n_clips": "732",
+      "minutes": "51.3",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0105",
+      "n_clips": "660",
+      "minutes": "50.8",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0343",
+      "n_clips": "702",
+      "minutes": "49.9",
+      "gender": "female_feminine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0364",
+      "n_clips": "854",
+      "minutes": "47.4",
+      "gender": "female_feminine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0393",
+      "n_clips": "701",
+      "minutes": "47.0",
+      "gender": "unknown",
+      "age": "unknown",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0314",
+      "n_clips": "718",
+      "minutes": "46.7",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0139",
+      "n_clips": "811",
+      "minutes": "46.5",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0357",
+      "n_clips": "605",
+      "minutes": "46.3",
+      "gender": "female_feminine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0218",
+      "n_clips": "630",
+      "minutes": "44.8",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0281",
+      "n_clips": "622",
+      "minutes": "43.0",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0257",
+      "n_clips": "575",
+      "minutes": "41.8",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0231",
+      "n_clips": "543",
+      "minutes": "41.2",
+      "gender": "female_feminine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0098",
+      "n_clips": "625",
+      "minutes": "38.5",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0044",
+      "n_clips": "543",
+      "minutes": "37.5",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0040",
+      "n_clips": "532",
+      "minutes": "33.9",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0108",
+      "n_clips": "495",
+      "minutes": "32.8",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0180",
+      "n_clips": "578",
+      "minutes": "32.6",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0253",
+      "n_clips": "473",
+      "minutes": "32.5",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0365",
+      "n_clips": "453",
+      "minutes": "32.5",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0307",
+      "n_clips": "486",
+      "minutes": "32.2",
+      "gender": "unknown",
+      "age": "unknown",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0084",
+      "n_clips": "458",
+      "minutes": "31.6",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    },
+    {
+      "speaker_id": "spk_0198",
+      "n_clips": "411",
+      "minutes": "30.1",
+      "gender": "male_masculine",
+      "age": "twenties",
+      "tts_candidate": "True"
+    }
+  ]
+}
