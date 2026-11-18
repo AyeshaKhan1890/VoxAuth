@@ -25,8 +25,9 @@ Code licensing does not replace the terms of external weights or datasets.
 Commit source code, the selected runnable Colab cells, tests, small audit summaries,
 and model/dataset provenance. Keep WAV/FLAC audio, checkpoints, optimizer states,
 virtual environments, generated archives and extracted datasets on Drive. Historical
-failed experiments remain in the local ignored `artifacts/generation/` archive.
-They are summarized in this guide rather than included as competing active paths.
+failed experiments are summarized in this guide rather than included as competing
+active paths. Temporary local artifacts and caches are ignored and can be removed;
+preparation bundles can be rebuilt with the supplied script.
 
 The working experiment uses this Drive structure (the exact root can be adjusted
 at the top of the cells):
