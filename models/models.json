@@ -1,0 +1,18 @@
+{
+  "models": {
+    "aasist": {
+      "repo": "sfkhilji/audio-deepfake-detection-models",
+      "revision": "main",
+      "files": [
+        "urdu/aasist_finetuned.pt"
+      ]
+    },
+    "whisper": {
+      "repo": "sfkhilji/audio-deepfake-detection-models",
+      "revision": "main",
+      "files": [
+        "urdu/whisper_finetuned.pt"
+      ]
+    }
+  }
+}
