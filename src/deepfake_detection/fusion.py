@@ -21,9 +21,9 @@ class FusionConfig:
 
 # PLACEHOLDER values. Replace with fitted values from scripts/fit_fusion.py.
 DEFAULT_CONFIG = FusionConfig(
-    version="placeholder-0",
-    t_lo={"aasist": 0.2, "whisper": 0.2},
-    t_hi={"aasist": 0.8, "whisper": 0.8},
+    version="interim-0.4-0.6",
+    t_lo={"aasist": 0.4, "whisper": 0.4},
+    t_hi={"aasist": 0.6, "whisper": 0.6},
     w={"aasist": 0.5, "whisper": 0.5},
 )
 
