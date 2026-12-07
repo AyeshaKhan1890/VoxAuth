@@ -1,0 +1,170 @@
+.section { padding: 60px 48px; position: relative; z-index: 1; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+/* Verdict Card */
+.verdictCard { grid-column: 1; }
+
+.verdictCenter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  margin-bottom: 24px;
+}
+
+.verdictRing {
+  position: absolute;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #ff4d6d;
+  border-right-color: rgba(255,77,109,0.3);
+}
+
+.verdictInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 1;
+}
+
+.verdictIcon { font-size: 36px; }
+
+.verdictLabel {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ff4d6d;
+}
+
+.verdictScore {
+  font-size: 36px;
+  font-weight: 900;
+  color: #ff4d6d;
+  font-family: 'JetBrains Mono', monospace;
+  text-shadow: 0 0 20px rgba(255,77,109,0.5);
+}
+
+.classBars { display: flex; flex-direction: column; gap: 12px; }
+
+.classBar {
+  display: grid;
+  grid-template-columns: 130px 1fr 50px;
+  align-items: center;
+  gap: 12px;
+}
+
+.className { font-size: 12px; font-weight: 600; }
+
+.barTrack {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barFill { height: 100%; border-radius: 4px; }
+
+.barPct {
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  text-align: right;
+}
+
+/* Spectrum */
+.specCard { grid-column: 2; }
+.specNote {
+  font-size: 11px;
+  color: #ff4d6d;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: rgba(255,77,109,0.06);
+  border-radius: 6px;
+  border-left: 3px solid #ff4d6d;
+}
+
+/* Indicators */
+.indicatorsCard { grid-column: 1; }
+.indicatorList { display: flex; flex-direction: column; gap: 10px; }
+
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.indicator.danger { background: rgba(255,77,109,0.06); border-color: rgba(255,77,109,0.15); }
+.indicator.warning { background: rgba(255,214,10,0.06); border-color: rgba(255,214,10,0.15); }
+.indicator.safe { background: rgba(0,230,118,0.06); border-color: rgba(0,230,118,0.15); }
+
+.indIcon { font-size: 20px; flex-shrink: 0; }
+.indInfo { flex: 1; }
+.indName { font-size: 13px; font-weight: 600; color: #f0f0ff; margin-bottom: 2px; }
+.indDetail { font-size: 11px; color: #8888aa; }
+
+.indBadge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.dangerBadge { background: rgba(255,77,109,0.2); color: #ff4d6d; border: 1px solid rgba(255,77,109,0.3); }
+.warningBadge { background: rgba(255,214,10,0.2); color: #ffd60a; border: 1px solid rgba(255,214,10,0.3); }
+.safeBadge { background: rgba(0,230,118,0.2); color: #00e676; border: 1px solid rgba(0,230,118,0.3); }
+
+/* Models */
+.modelsCard { grid-column: 2; }
+.modelList { display: flex; flex-direction: column; gap: 16px; }
+
+.modelItem { display: flex; align-items: center; gap: 14px; }
+.modelIcon { font-size: 24px; }
+.modelInfo { flex: 1; }
+.modelName { font-size: 14px; font-weight: 600; color: #f0f0ff; }
+.modelRole { font-size: 11px; color: #555577; margin-top: 2px; }
+
+.modelConf { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+.confBar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.confVal {
+  font-size: 12px;
+  font-weight: 700;
+  color: #00f5ff;
+  font-family: 'JetBrains Mono', monospace;
+  min-width: 40px;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .section { padding: 40px 20px; }
+  .grid { grid-template-columns: 1fr; }
+  .verdictCard, .specCard, .indicatorsCard, .modelsCard { grid-column: 1; }
+}
+
+/* ── Warm Theme ── */
+[data-theme='warm'] .indName,
+[data-theme='warm'] .modelName { color: var(--text-primary); }
+[data-theme='warm'] .indDetail,
+[data-theme='warm'] .modelRole { color: var(--text-muted); }
+[data-theme='warm'] .verdictRing { border-color: rgba(139,90,43,0.3); }
+[data-theme='warm'] .className,
+[data-theme='warm'] .barPct { font-weight: 600; }
+[data-theme='warm'] .specNote { color: var(--text-secondary); }
+[data-theme='warm'] .section { background: var(--bg-primary); }
