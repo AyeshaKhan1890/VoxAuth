@@ -16,6 +16,35 @@
       "crop_samples": 96000,
       "base_model": "openai/whisper-small",
       "fake_index": 0
+    },
+    "vits_sp1_male": {
+      "repo": "sfkhilji/urdu-generation",
+      "revision": "main",
+      "files": ["vits/sp1_male/"]
+    },
+    "vits_sp2_female": {
+      "repo": "sfkhilji/urdu-generation",
+      "revision": "main",
+      "files": ["vits/sp2_female/"]
+    },
+    "vits_sp3_male": {
+      "repo": "sfkhilji/urdu-generation",
+      "revision": "main",
+      "files": ["vits/sp3_male/"]
+    },
+    "tacotron": {
+      "repo": "sfkhilji/urdu-generation",
+      "revision": "main",
+      "files": [
+        "tacotron/tacotron_finetune.pth"
+      ]
+    },
+    "tacotron_vocoder": {
+      "repo": "sfkhilji/urdu-generation",
+      "revision": "main",
+      "files": [
+        "tacotron/tacotron_vocoder.pth"
+      ]
     }
   }
 }
