@@ -234,3 +234,5 @@ download/
 *.pth
 *.ckpt
 .env
+frontend/package-lock.json
+frontend/package.json
