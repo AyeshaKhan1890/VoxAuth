@@ -1,0 +1,8 @@
+**/_pycache_
+*/.env
+*/.pt
+*/.pth
+.git
+data
+artifacts
+frontend
