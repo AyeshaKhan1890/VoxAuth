@@ -3,3 +3,6 @@ pandas
 pyyaml
 tqdm
 pytest
+fastapi
+uvicorn
+httpx
