@@ -17,9 +17,10 @@ def test_all_nine_cells(p_a, p_w, expected):
 
 
 def test_boundaries_belong_to_outer_bands():
-    cfg = DEFAULT_CONFIG
-    assert band(cfg.t_lo["aasist"], 0.2, 0.8) == "low"
-    assert band(cfg.t_hi["aasist"], 0.2, 0.8) == "high"
+    lo, hi = 0.4, 0.6
+    assert band(lo, lo, hi) == "low"
+    assert band(hi, lo, hi) == "high"
+    assert band(0.5, lo, hi) == "mid"
 
 
 def test_output_has_both_model_scores():

@@ -1,0 +1,21 @@
+{
+  "models": {
+    "aasist": {
+      "repo": "sfkhilji/audio-deepfake-detection-models",
+      "revision": "PASTE_SHA_HERE",
+      "files": ["urdu/aasist_finetuned.pt"],
+      "sample_rate": 16000,
+      "crop_samples": 64000,
+      "fake_index": 0
+    },
+    "whisper": {
+      "repo": "sfkhilji/audio-deepfake-detection-models",
+      "revision": "PASTE_SHA_HERE",
+      "files": ["urdu/whisper_finetuned.pt"],
+      "sample_rate": 16000,
+      "crop_samples": 96000,
+      "base_model": "openai/whisper-small",
+      "fake_index": 0
+    }
+  }
+}
