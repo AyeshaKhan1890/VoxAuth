@@ -23,6 +23,13 @@ def test_boundaries_belong_to_outer_bands():
     assert band(0.5, lo, hi) == "mid"
 
 
+def test_default_config_boundaries():
+    for m in ("aasist", "whisper"):
+        lo, hi = DEFAULT_CONFIG.t_lo[m], DEFAULT_CONFIG.t_hi[m]
+        assert band(lo, lo, hi) == "low"
+        assert band(hi, lo, hi) == "high"
+
+
 def test_output_has_both_model_scores():
     out = fuse(0.9, 0.1)
     assert out["models"]["aasist"]["p_fake"] == 0.9
