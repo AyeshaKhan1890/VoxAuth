@@ -25,6 +25,7 @@ const pageMeta = {
 export default function Dashboard() {
   const [activePage, setActivePage] = useState('home')
   const [theme, setTheme] = useState('dark')
+  const [pendingAudio, setPendingAudio] = useState(null)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -96,13 +97,18 @@ export default function Dashboard() {
 
               {activePage === 'detection' && (
                 <div className={styles.pageGroup}>
-                  <DetectionWorkspace />
+                  <DetectionWorkspace pendingAudio={pendingAudio} />
                 </div>
               )}
 
               {activePage === 'generation' && (
                 <div className={styles.pageGroup}>
-                  <VoiceStudio />
+                  <VoiceStudio
+                    onSendToDetection={(payload) => {
+                      setPendingAudio({ ...payload, token: Date.now() })
+                      handleNav('detection')
+                    }}
+                  />
                 </div>
               )}
 

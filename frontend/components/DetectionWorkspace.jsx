@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Shield, Activity, FileText } from 'lucide-react'
 
@@ -21,8 +21,24 @@ const tabs = [
   { id: 'tab3', label: 'Summary, Translation & Key Info', icon: <FileText size={16} /> },
 ]
 
-export default function DetectionWorkspace({ detectionData }) {
+
+export default function DetectionWorkspace({ detectionData, pendingAudio }) {
   const [activeTab, setActiveTab] = useState('tab1')
+    // Result from the real /api/detect call made in UploadSection.
+  // Lives here (not in UploadSection) so it survives switching tabs.
+  // Result from the real /api/detect call made in UploadSection.
+  // Kept here so it survives switching tabs. We remember which parent data
+  // existed when the upload finished; if the parent later sends new data
+  // (e.g. generator output), that newer data is shown instead.
+  const [upload, setUpload] = useState(null)
+
+  const handleUploadComplete = useCallback(
+    (result) => setUpload({ result, basedOn: detectionData ?? null }),
+    [detectionData],
+  )
+
+  const shownDetection =
+    upload && upload.basedOn === (detectionData ?? null) ? upload.result : detectionData
 
   return (
     <div className={styles.workspace}>
@@ -64,8 +80,8 @@ export default function DetectionWorkspace({ detectionData }) {
           >
             {activeTab === 'tab1' && (
               <div className={styles.paneGroup}>
-                <UploadSection />
-                <DeepfakeDetection detectionData={detectionData} />
+                <UploadSection onComplete={handleUploadComplete} pendingAudio={pendingAudio} />
+                <DeepfakeDetection detectionData={shownDetection} />
                 <SpeakerRecognition />
               </div>
             )}

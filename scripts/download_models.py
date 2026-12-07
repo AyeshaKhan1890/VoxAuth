@@ -1,11 +1,12 @@
-"""Download model files from private Hugging Face repos, pinned to a commit."""
+"""Download model files from Hugging Face repos listed in models/models.json.
+An entry ending in '/' is downloaded as a whole folder."""
 import argparse
 import json
 import os
 import sys
 from pathlib import Path
 
-from huggingface_hub import hf_hub_download
+from huggingface_hub import hf_hub_download, snapshot_download
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "models" / "models.json"
@@ -44,11 +45,18 @@ def main() -> int:
         dest = models_dir() / name
         dest.mkdir(parents=True, exist_ok=True)
         for filename in entry["files"]:
-            path = hf_hub_download(
-                repo_id=entry["repo"], filename=filename, revision=revision,
-                token=token, local_dir=dest,
-            )
-            print(f"[ok] {name}/{filename} -> {path}")
+            if filename.endswith("/"):
+                snapshot_download(
+                    repo_id=entry["repo"], revision=revision, token=token,
+                    allow_patterns=[filename + "*"], local_dir=dest,
+                )
+                print(f"[ok] {name}/{filename} (folder) -> {dest / filename}")
+            else:
+                path = hf_hub_download(
+                    repo_id=entry["repo"], filename=filename, revision=revision,
+                    token=token, local_dir=dest,
+                )
+                print(f"[ok] {name}/{filename} -> {path}")
     return 0
 
 
