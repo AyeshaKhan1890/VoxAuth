@@ -247,3 +247,5 @@ runs/generation/
 *.partial
 artifacts/
 exports/
+frontend/package-lock.json
+frontend/package.json
