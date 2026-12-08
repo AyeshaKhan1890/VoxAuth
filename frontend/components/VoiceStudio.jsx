@@ -1,26 +1,26 @@
 'use client'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Download, Pause, Play, RefreshCw, ShieldAlert, Volume2, Wand2 } from 'lucide-react'
+import { ArrowRight, Download, Pause, Play, RefreshCw, ShieldAlert, Volume2, Wand2, User, Mic, Headphones, Radio } from 'lucide-react'
 import styles from './VoiceStudio.module.css'
 import { generateSpeech, getHealth, getSpeakers } from '../lib/api'
 import { formatTime } from '../lib/verdicts'
 
 const LANGUAGES = [
-  { code: 'ur', label: 'Urdu', native: 'اردو', available: true },
-  { code: 'ps', label: 'Pashto', native: 'پښتو', available: false },
+  { code: 'ur', label: 'Urdu', available: true },
+  { code: 'ps', label: 'Pashto', available: false },
 ]
 
 const MODEL_FAMILIES = [
   {
     id: 'vits',
-    title: 'MMS-VITS (Urdu)',
-    desc: 'Fine-tuned facebook/mms-tts-urd-script_arabic across 3 speakers · 16 kHz',
+    title: 'MMS-VITS',
+    desc: '3 Speakers',
   },
   {
     id: 'tacotron',
-    title: 'Tacotron 2 + HiFi-GAN',
-    desc: 'Fine-tuned Urdu Tacotron 2 acoustic model with HiFi-GAN vocoder · 22.05 kHz',
+    title: 'Tacotron',
+    desc: '1 speaker',
   },
 ]
 
@@ -46,15 +46,21 @@ function formatSampleRate(sr) {
   return `WAV ${khz} Mono`
 }
 
+const SPEAKER_INFO = {
+  sp1_male: { name: 'Jameel', sub: 'Speaker 1 | Male', Icon: User },
+  sp2_female: { name: 'Shabana Begum', sub: 'Speaker 2 | Female', Icon: User },
+  sp3_male: { name: 'Jamshed', sub: 'Speaker 3 | Male', Icon: User },
+  tacotron: { name: 'Niaz', sub: 'Speaker 4 | Male', Icon: User },
+}
+
 export default function VoiceStudio({ onSendToDetection }) {
   const textInputId = useId()
-  const textHintId = useId()
   const textErrorId = useId()
   const audioRef = useRef(null)
   const outputUrlRef = useRef(null)
 
   const [lang, setLang] = useState('ur')
-  const [server, setServer] = useState({ online: null, generatorLoaded: false })
+  const [server, setServer] = useState({ online: null, generatorLoaded: false })  
   const [speakers, setSpeakers] = useState([])
   const [maxChars, setMaxChars] = useState(300)
   const [loadingSpeakers, setLoadingSpeakers] = useState(true)
@@ -226,14 +232,6 @@ export default function VoiceStudio({ onSendToDetection }) {
     })
   }
 
-  const statusColor =
-    server.online === null ? '#888' : !server.online ? '#ff4d6d' : server.generatorLoaded ? '#00e676' : '#ffd60a'
-  const statusText =
-    server.online === null ? 'Checking server...'
-      : !server.online ? 'Backend offline'
-        : server.generatorLoaded ? 'TTS engines ready (VITS & Tacotron 2)'
-          : 'Server online, speech generator not loaded'
-
   const progressRatio = duration > 0 ? Math.min(1, currentTime / duration) : 0
   const barHeights = [30, 60, 45, 90, 75, 40, 85, 95, 50, 70, 40, 80, 60, 30, 90, 50, 75, 45, 85, 35, 65, 90, 40, 70]
 
@@ -243,7 +241,7 @@ export default function VoiceStudio({ onSendToDetection }) {
         <div className="section-badge">DEEPFAKE GENERATOR</div>
         <h2 className="section-title">Deepfake Voice Generator</h2>
         <p className="section-desc">
-          Choose between fine-tuned MMS-VITS (3 Urdu speakers) and Tacotron 2 + HiFi-GAN (1 Urdu speaker), enter Urdu text, and synthesize real audio.
+          Choose between 2 generation models and 4 speakers, and enter Urdu text.
         </p>
       </div>
 
@@ -276,10 +274,20 @@ export default function VoiceStudio({ onSendToDetection }) {
                     }}
                     onClick={() => l.available && setLang(l.code)}
                   >
-                    <span style={{ fontWeight: 700, fontSize: '15px' }}>
+                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontWeight: 700, fontSize: '15px' }}>
+                      {l.available && (
+                        <motion.span
+                          style={{ width: 5, height: 5, borderRadius: '50%', background: server.generatorLoaded ? '#138b45' : '#999' }}
+                          animate={{
+                            boxShadow: server.generatorLoaded
+                              ? ['0 0 2px 0px #138b45', '0 0 5px 2px #138b45', '0 0 2px 0px #138b45']
+                              : '0 0 0 0 transparent',
+                          }}
+                          transition={server.generatorLoaded ? { duration: 1.6, repeat: Infinity } : { duration: 0 }}
+                        />
+                      )}
                       {l.label}{l.available ? '' : ' (soon)'}
                     </span>
-                    <span style={{ fontSize: '13px', opacity: 0.7, fontFamily: 'inherit' }}>{l.native}</span>
                   </button>
                 ))}
               </div>
@@ -291,8 +299,6 @@ export default function VoiceStudio({ onSendToDetection }) {
               <div className={styles.modelList}>
                 {MODEL_FAMILIES.map((m) => {
                   const active = selectedModel === m.id
-                  const availCount = speakers.filter((s) => s.model === m.id && s.available).length
-                  const totalCount = speakers.filter((s) => s.model === m.id).length
                   return (
                     <button
                       key={m.id}
@@ -305,15 +311,10 @@ export default function VoiceStudio({ onSendToDetection }) {
                         {active && <span className={styles.radioDot} />}
                       </span>
                       <div style={{ flex: 1 }}>
-                        <div className={styles.modelTitle} style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                        <div className={styles.modelTitle}>
                           <span>{m.title}</span>
-                          {totalCount > 0 && (
-                            <span style={{ fontSize: '0.7rem', color: availCount > 0 ? '#00e676' : '#ffd60a' }}>
-                              {availCount}/{totalCount} ready
-                            </span>
-                          )}
                         </div>
-                        <div className={styles.modelDesc}>{m.desc}</div>
+                        <div className={styles.modelDesc} style={{ color: 'var(--color-primary)' }}>{m.desc}</div>
                       </div>
                     </button>
                   )
@@ -351,17 +352,15 @@ export default function VoiceStudio({ onSendToDetection }) {
                         }}
                         onClick={() => { setSelectedSpeaker(spk.id); setError('') }}
                       >
-                        <div className={styles.voiceAvatar}>
-                          {spk.model === 'tacotron' ? 'T2' : spk.id.replace('sp', 'S').slice(0, 2).toUpperCase()}
+                        <div className={styles.voiceAvatar}  style={{ background: 'var(--color-primary)', color: '#fff' }}>
+                          {(() => {
+                            const Icon = SPEAKER_INFO[spk.id]?.Icon || User
+                            return <Icon size={18} aria-hidden="true" />
+                          })()}
                         </div>
                         <div className={styles.voiceMeta}>
-                          <div className={styles.voiceName}>{spk.label}</div>
-                          <div className={styles.voiceLang}>
-                            {spk.model_label} · {formatSampleRate(spk.sample_rate)}
-                          </div>
-                          <div style={{ fontSize: '11px', color: spk.available ? '#00e676' : '#ff4d6d', marginTop: '2px' }}>
-                            {spk.available ? 'Ready' : 'Checkpoint unavailable'}
-                          </div>
+                          <div className={styles.voiceName}>{SPEAKER_INFO[spk.id]?.name || spk.label}</div>
+                          <div className={styles.voiceLang}>{SPEAKER_INFO[spk.id]?.sub}</div>
                         </div>
                       </button>
                     )
@@ -387,9 +386,6 @@ export default function VoiceStudio({ onSendToDetection }) {
                   ))}
                 </div>
               </div>
-              <span id={textHintId} style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-                Urdu (Arabic) script only, up to {maxChars} characters.
-              </span>
               <textarea
                 id={textInputId}
                 name="text"
@@ -400,14 +396,13 @@ export default function VoiceStudio({ onSendToDetection }) {
                 required
                 maxLength={maxChars}
                 value={scriptText}
-                aria-describedby={clientTextError ? `${textHintId} ${textErrorId}` : textHintId}
+                aria-describedby={clientTextError ? textErrorId : undefined}
                 aria-invalid={Boolean(clientTextError)}
                 onChange={(e) => { setScriptText(e.target.value); if (error) setError('') }}
                 onBlur={() => setTouchedText(true)}
                 placeholder="اردو میں متن یہاں لکھیں..."
               />
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: 'var(--text-secondary)' }}>
-                <span>{clientTextError ? '' : '\u00A0'}</span>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', fontSize: '12px', color: 'var(--text-secondary)' }}>
                 <span>{scriptText.trim().length} / {maxChars} characters</span>
               </div>
               {clientTextError && (
@@ -415,19 +410,6 @@ export default function VoiceStudio({ onSendToDetection }) {
                   {clientTextError}
                 </div>
               )}
-            </div>
-
-            {/* Backend Status */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--text-secondary)' }}>
-              <span style={{ width: 8, height: 8, borderRadius: '50%', background: statusColor, display: 'inline-block' }} />
-              <span>{statusText}</span>
-              <button
-                type="button"
-                onClick={loadStudioState}
-                style={{ background: 'none', border: 'none', color: 'var(--color-primary)', cursor: 'pointer', fontSize: 12, padding: 0 }}
-              >
-                Recheck
-              </button>
             </div>
 
             {/* Generate Button */}
@@ -598,13 +580,10 @@ export default function VoiceStudio({ onSendToDetection }) {
               </motion.div>
             ) : (
               <div className={styles.emptyState}>
-                <div className={styles.emptyIcon} style={{ fontSize: '48px', opacity: 0.3 }}>
+                <div className={styles.emptyIcon} style={{ fontSize: '48px', color: 'var(--color-primary)' }}>
                   <Wand2 size={48} strokeWidth={1} aria-hidden="true" />
                 </div>
-                <h4 className={styles.emptyTitle}>No Voice Generated Yet</h4>
-                <p className={styles.emptySub}>
-                  Choose <strong>MMS-VITS</strong> or <strong>Tacotron 2 + HiFi-GAN</strong>, pick a speaker, enter Urdu text, then click <strong>Generate Deepfake Voice</strong>.
-                </p>
+                <h4 className={styles.emptyTitle} style={{ color: 'var(--color-primary)' }}>No Voice Generated Yet</h4>
               </div>
             )}
           </div>

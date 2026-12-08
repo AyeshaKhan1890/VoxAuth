@@ -295,7 +295,7 @@ export default function UploadSection({ onComplete, pendingAudio }) {
         <div className="section-badge">CORE INTERFACE</div>
         <h2 className="section-title">Analyze Audio</h2>
         <p className="section-desc">
-          Upload an audio file or record live audio to run deepfake detection, speaker identification, and translation for Urdu &amp; Pashto.
+          Upload an audio file or record live audio to run deepfake detection, speaker identification, and translation for Urdu & Pashto.
         </p>
       </div>
 
