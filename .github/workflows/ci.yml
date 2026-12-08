@@ -54,3 +54,7 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}-api:latest"
           docker build -t "$IMAGE" .
           docker push "$IMAGE"
+      - run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}-frontend:latest"
+          docker build -t "$IMAGE" ./frontend
+          docker push "$IMAGE"
