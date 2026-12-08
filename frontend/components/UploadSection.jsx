@@ -283,7 +283,7 @@ export default function UploadSection({ onComplete, pendingAudio }) {
   }
 
   const statusColor =
-    server.online === null ? '#888' : !server.online ? '#ff4d6d' : server.modelsLoaded ? '#00e676' : '#ffd60a'
+    server.online === null ? '#888' : !server.online ? '#ff4d6d' : server.modelsLoaded ? '#138b45' : '#ffd60a'
   const statusText =
     server.online === null ? 'Checking server...'
       : !server.online ? 'Backend offline'
@@ -295,7 +295,7 @@ export default function UploadSection({ onComplete, pendingAudio }) {
         <div className="section-badge">CORE INTERFACE</div>
         <h2 className="section-title">Analyze Audio</h2>
         <p className="section-desc">
-          Upload an audio file or record live audio to run deepfake detection, speaker identification, and translation for Urdu & Pashto.
+          Upload an audio file or record live to run AI Analysis.
         </p>
       </div>
 
@@ -354,7 +354,7 @@ export default function UploadSection({ onComplete, pendingAudio }) {
           <div className={styles.configTitle}>Analysis Configuration</div>
 
           <div className={styles.configGroup}>
-            <div className={styles.configLabel}>Audio Language</div>
+            <div className={styles.configLabel}>Language</div>
             <div className={styles.langGrid}>
               {languages.map(l => (
                 <button
@@ -384,14 +384,17 @@ export default function UploadSection({ onComplete, pendingAudio }) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--text-secondary)', marginBottom: 12 }}>
-            <span style={{ width: 8, height: 8, borderRadius: '50%', background: statusColor, display: 'inline-block' }} />
+            <motion.span
+              style={{ width: 5, height: 5, borderRadius: '50%', background: statusColor, display: 'inline-block' }}
+              animate={{
+                boxShadow: server.online && server.modelsLoaded
+                  ? ['0 0 2px 0px #138b45', '0 0 5px 2px #138b45', '0 0 2px 0px #138b45']
+                  : '0 0 0 0 transparent',
+              }}
+              transition={server.online && server.modelsLoaded ? { duration: 1.6, repeat: Infinity } : { duration: 0 }}
+            />
             <span>{statusText}</span>
-            <button
-              onClick={async () => setServer(await getHealth())}
-              style={{ background: 'none', border: 'none', color: 'var(--color-primary)', cursor: 'pointer', fontSize: 12, padding: 0 }}
-            >
-              Recheck
-            </button>
+            
           </div>
 
           <motion.button
@@ -458,7 +461,7 @@ export default function UploadSection({ onComplete, pendingAudio }) {
                 <CheckCircle size={20} /> Analysis Completed
               </div>
               <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
-                Deepfake detection result: {VERDICT_LABELS[result.verdict]}. The other modules (transcription, speaker, emotion and so on) still show sample data until they are connected.
+                Detection result: {VERDICT_LABELS[result.verdict]}. The other modules still show sample data until they are connected.
               </p>
             </div>
 

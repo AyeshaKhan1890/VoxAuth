@@ -15,7 +15,7 @@ export default function DeepfakeDetection({ detectionData }) {
       {isFromGenerator && <div className="section-badge">GENERATOR OUTPUT</div>}
       <h2 className="section-title">Deepfake Audio Detection</h2>
       <p className="section-desc">
-        The clip is checked in overlapping 4-second windows, so you can see which parts look synthetic, not only the clip as a whole.
+        The clip is checked in overlapping 4-second windows, so you can see which parts look synthetic.
       </p>
     </div>
   )
@@ -87,10 +87,9 @@ export default function DeepfakeDetection({ detectionData }) {
           </div>
 
           <p style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.6, marginTop: 12 }}>
-            Confidence: {detectionData.confidenceLevel}. Clip length {formatTime(detectionData.durationSeconds)}
-            {detectionData.truncated ? `, only the first ${formatTime(detectionData.analysedSeconds)} analysed` : ''}.
+            Confidence: {detectionData.confidenceLevel}.
             {' '}{windows.length} window{windows.length === 1 ? '' : 's'} of {detectionData.windowSeconds}s, moving
-            every {detectionData.hopSeconds}s. Model: AASIST-L. Rules: {detectionData.configVersion}.
+            every {detectionData.hopSeconds}s. Model: AASIST-L.
           </p>
         </motion.div>
 
