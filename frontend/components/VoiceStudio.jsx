@@ -47,10 +47,10 @@ function formatSampleRate(sr) {
 }
 
 const SPEAKER_INFO = {
-  sp1_male: { name: 'Jameel', sub: 'Speaker 1 | Male', Icon: User },
-  sp2_female: { name: 'Shabana Begum', sub: 'Speaker 2 | Female', Icon: User },
-  sp3_male: { name: 'Jamshed', sub: 'Speaker 3 | Male', Icon: User },
-  tacotron: { name: 'Niaz', sub: 'Speaker 4 | Male', Icon: User },
+  sp1_male: { name: 'Abu Bakr', sub: 'Speaker 1 | Male', Icon: User },
+  sp2_female: { name: 'Khushbakht Aunty', sub: 'Speaker 2 | Female', Icon: User },
+  sp3_male: { name: 'Zaryab', sub: 'Speaker 3 | Male', Icon: User },
+  tacotron: { name: 'Amaan', sub: 'Speaker 4 | Male', Icon: User },
 }
 
 export default function VoiceStudio({ onSendToDetection }) {
