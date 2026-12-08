@@ -68,10 +68,6 @@ export default function Dashboard() {
               ))}
             </div>
 
-            <div className={styles.pageBarLive}>
-              <span className={styles.liveDot} />
-              System Active
-            </div>
           </div>
         </div>
 

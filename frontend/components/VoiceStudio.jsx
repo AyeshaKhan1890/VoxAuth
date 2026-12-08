@@ -531,31 +531,7 @@ export default function VoiceStudio({ onSendToDetection }) {
                   </a>
                 </div>
 
-                {/* Metadata */}
-                <div className={styles.metaGrid}>
-                  <div className={styles.metaCard}>
-                    <div className={styles.metaKey}>Speaker</div>
-                    <div className={styles.metaVal}>{output.speakerLabel}</div>
-                  </div>
-                  <div className={styles.metaCard}>
-                    <div className={styles.metaKey}>Model</div>
-                    <div className={styles.metaVal}>{output.model === 'tacotron' ? 'Tacotron 2' : 'MMS-VITS'}</div>
-                  </div>
-                  <div className={styles.metaCard}>
-                    <div className={styles.metaKey}>Format</div>
-                    <div className={styles.metaVal}>{formatSampleRate(output.sampleRate)}</div>
-                  </div>
-                  <div className={styles.metaCard}>
-                    <div className={styles.metaKey}>Script</div>
-                    <div
-                      className={styles.metaVal}
-                      dir="rtl"
-                      style={{ fontSize: '11px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-                    >
-                      {output.script}
-                    </div>
-                  </div>
-                </div>
+                
 
                 {/* Send to Detection */}
                 <div className={styles.pipelineBox}>
@@ -564,7 +540,7 @@ export default function VoiceStudio({ onSendToDetection }) {
                     <h4>Test This Voice for Fakeness</h4>
                   </div>
                   <p className={styles.pipelineDesc}>
-                    Send this generated WAV clip directly to the AASIST-L Deepfake Detection engine for window-by-window forensic analysis.
+                    Send this generated clip directly to the AASIST-L Deepfake Detection engine.
                   </p>
                   <motion.button
                     type="button"
